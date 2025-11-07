@@ -1,0 +1,8 @@
+site_name: "podcast-react-app"
+site_description: "New podcast react application"
+
+nav:
+  - Introduction: index.md
+
+plugins:
+  - techdocs-core

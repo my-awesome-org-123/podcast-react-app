@@ -1,0 +1,21 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: podcast-react-app
+  description: "New podcast react application"
+  tags:
+    - react
+    - nextjs
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: spotify-portal-public-demo/podcast-react-app
+    sonarqube.org/project-key: spotify-portal-public-demo_podcast-react-app
+    grafana/dashboard-selector: podcast-react-app
+    backstage.io/kubernetes-id: podcast-react-app
+    backstage.io/kubernetes-namespace: podcast-react-app
+    backstage.io/kubernetes-label-selector: app=podcast-react-app
+spec:
+  type: website
+  lifecycle: experimental
+  owner: "group:default/discovery"
+  system: "system:default/recommendation"

@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: podcast-react-app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: podcast-react-app
+  namespace: podcast-react-app
+  labels:
+    app: podcast-react-app
+spec:
+  selector:
+    matchLabels:
+      app: podcast-react-app
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: podcast-react-app
+    spec:
+      containers:
+        - name: podcast-react-app
+          image: ghcr.io/spotify-portal-public-demo/podcast-react-app:latest # {"$imagepolicy": "flux-system:podcast-react-app"}
+          imagePullPolicy: Always
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: podcast-react-app
+  namespace: podcast-react-app
+  labels:
+    app: podcast-react-app
+spec:
+  clusterIP: None
+  selector:
+    app: podcast-react-app
+  ports:
+    - name: http
+      port: 3000

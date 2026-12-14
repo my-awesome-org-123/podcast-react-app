@@ -22,6 +22,22 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Production Build
+
+Create an optimized production build:
+
+```bash
+npm run build
+```
+
+Then start the production server (requires a prior build):
+
+```bash
+npm start
+```
+
+By default the server listens on [http://localhost:3000](http://localhost:3000).
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
